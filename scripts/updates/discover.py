@@ -11,7 +11,7 @@ import subprocess
 import urllib.request
 
 SOURCES = {
-    "wine": ("Gcenx/macOS_Wine_builds", ["wine-staging-", "-osx64"]),
+    "wine": ("Gcenx/macOS_Wine_builds", ["wine-staging-", "-macos-x64.tar.xz"]),
     "dxvk": ("Gcenx/DXVK-macOS", ["dxvk-macOS-async", "-repack.tar"]),
     "dxmt": ("3Shain/dxmt", ["dxmt-", "builtin.tar"]),
     "zink": ("pal1000/mesa-dist-win", ["mesa3d-", "-release-msvc.7z"]),

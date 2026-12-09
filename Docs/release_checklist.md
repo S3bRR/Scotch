@@ -9,7 +9,7 @@
   - `GraphicsSupport.tar.xz` and its generated verification hashes
 - [ ] Keep only Scotch.app and Applications in the mounted DMG.
 - [ ] Upload ScotchGraphicsSources.tar.xz and its checksum beside the DMG.
-- [ ] Run `python3 scripts/verify_release_artifacts.py .release/build18`.
+- [ ] Run `python3 scripts/verify_release_artifacts.py .release/build19`.
 - [ ] Confirm native modules have no local build/Homebrew dependencies and target macOS 26.
 
 ## Entitlements and Permissions

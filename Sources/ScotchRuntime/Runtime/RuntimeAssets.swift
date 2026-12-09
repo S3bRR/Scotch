@@ -5,8 +5,8 @@ import ScotchDomain
 /// approval feed after compatibility checks, rather than changing during setup.
 public enum RuntimeAssets {
     public static let wine = ReleaseAsset(
-        name: "wine-staging-11.16-osx64.tar.xz", versionTag: "11.16",
-        downloadURL: URL(string: "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.16/wine-staging-11.16-osx64.tar.xz")!,
+        name: "wine-staging-11.16-macos-x64.tar.xz", versionTag: "11.16",
+        downloadURL: URL(string: "https://github.com/Gcenx/macOS_Wine_builds/releases/download/11.16/wine-staging-11.16-macos-x64.tar.xz")!,
         size: 193_568_360, sha256: "cd68f230c773a761b8a0423a08c51fbe49e89b6e52246f3866898d259a4988c6")
     public static let dxvk = ReleaseAsset(
         name: "dxvk-macOS-async-v1.10.3-20230507-repack.tar.gz", versionTag: "v1.10.3-20230507-repack",

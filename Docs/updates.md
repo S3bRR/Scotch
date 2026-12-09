@@ -9,16 +9,16 @@ Existing bottles retain their runtime selection. Newly created bottles use the l
 Use native SwiftPM, as in the 1.2.x releases:
 
 ```sh
-SCOTCH_RELEASE_DIR="$PWD/.release/build18" SWIFT_BUILD_FLAGS='--build-system native' CODESIGN_IDENTITY=- bash scripts/package_release.sh
-bash scripts/verify_release_bundle.sh .release/build18/Scotch.app
+SCOTCH_RELEASE_DIR="$PWD/.release/build19" SWIFT_BUILD_FLAGS='--build-system native' CODESIGN_IDENTITY=- bash scripts/package_release.sh
+bash scripts/verify_release_bundle.sh .release/build19/Scotch.app
 bash scripts/test_runtime_installation.sh
 bash scripts/test_updates.sh
-python3 scripts/test_app_updater.py --app .release/build18/Scotch.app
+python3 scripts/test_app_updater.py --app .release/build19/Scotch.app
 ```
 
 The last test uses two isolated updater-enabled app bundles, a loopback HTTP server, signed appcast/archive, unique test preferences, and a fixture save/catalog. It verifies real Sparkle replacement, relaunch, and subsequent detection that the updated build is current. It does not install a build into Applications or modify the real Scotch data directory. It requires the local signing tools and Keychain key described below, and an idle Wine environment. Automated feed checks in CI never require private keys.
 
-Sparkle is pinned in Package.swift and Package.resolved and linked only by ScotchApp. The packaging script embeds and signs its framework and nested helpers before signing Scotch. Both app and QuickLook versions are 1.2.5, build 18 for this release. Minimum macOS remains 26.0. Existing ad-hoc signing is retained; Developer ID/notarization has not been added.
+Sparkle is pinned in Package.swift and Package.resolved and linked only by ScotchApp. The packaging script embeds and signs its framework and nested helpers before signing Scotch. Both app and QuickLook versions are 1.2.6, build 19 for this release. Minimum macOS remains 26.0. Existing ad-hoc signing is retained; Developer ID/notarization has not been added.
 
 ## Signing keys
 
@@ -37,7 +37,7 @@ To install the matching tools on the release Mac, download Sparkle 2.10.1's offi
 2. Create a local signed appcast and signed update archive:
 
    ```sh
-   python3 scripts/updates/prepare_appcast.py --archive .release/build18/Scotch.dmg --tag v1.2.5 --output .release/build18/appcast --notes Docs/releases/1.2.5.md
+   python3 scripts/updates/prepare_appcast.py --archive .release/build19/Scotch.dmg --tag v1.2.6 --output .release/build19/appcast --notes Docs/releases/1.2.6.md
    ```
 
    This uses the local Keychain, verifies the resulting feed, and never uploads anything. The production archive URL points to the versioned GitHub release asset.

@@ -29,3 +29,5 @@ jobs:
         run: bash scripts/test_runtime_installation.sh
       - name: Verify update authentication, preservation, routing, and rollback
         run: bash scripts/test_updates.sh
+      - name: Install the pinned runtime from upstream on a clean Mac
+        run: .build/release/ScotchCmd setup
